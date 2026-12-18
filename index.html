@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>守价雷达 · 初岚 CLAN 价盘监控日报</title>
+<style>
+  :root { --bg:#0f172a; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+          --red:#dc2626; --orange:#ea580c; --amber:#d97706; --green:#059669; --brand:#4f46e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+         background:#f1f5f9; color:var(--ink); }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between; margin-bottom:22px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,#4f46e5,#7c3aed);
+           color:#fff; display:grid; place-items:center; font-weight:700; font-size:20px; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+  h2 { font-size:16px; margin:26px 0 12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card .k { font-size:12px; color:var(--muted); }
+  .card .v { font-size:28px; font-weight:700; margin-top:6px; }
+  .card .v.red { color:var(--red); } .card .v.orange { color:var(--orange); }
+  .card .v.amber { color:var(--amber); } .card .v.green { color:var(--green); }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:760px) { .panels { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .panel h3 { font-size:14px; margin:0 0 12px; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:13px; }
+  .bar-label { width:64px; color:#334155; }
+  .bar-track { flex:1; height:10px; background:#eef2ff; border-radius:99px; overflow:hidden; }
+  .bar-fill { height:100%; background:linear-gradient(90deg,#6366f1,#8b5cf6); border-radius:99px; }
+  .bar-num { width:26px; text-align:right; font-weight:600; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 10px; }
+  .filters button { border:1px solid var(--line); background:#fff; color:#334155; padding:7px 14px;
+                     border-radius:999px; cursor:pointer; font-size:13px; }
+  .filters button.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .table-wrap { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; min-width:980px; }
+  th { text-align:left; padding:11px 12px; background:#f8fafc; color:#475569; font-weight:600;
+        border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:11px 12px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr[data-level="低"] { display:none; }
+  tr.show-low[data-level="低"] { display:table-row; }
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .gap { color:var(--red); font-weight:600; }
+  .title-cell { max-width:280px; }
+  .title-cell a { color:#1e293b; text-decoration:none; }
+  .title-cell a:hover { color:var(--brand); text-decoration:underline; }
+  .lv { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+  .lv-高 { background:#fee2e2; color:#b91c1c; }
+  .lv-中 { background:#ffedd5; color:#c2410c; }
+  .lv-低 { background:#fef3c7; color:#b45309; }
+  .tag { display:inline-block; padding:2px 7px; margin:1px 2px 1px 0; border-radius:6px; font-size:11px;
+          background:#f1f5f9; color:#475569; white-space:nowrap; }
+  .tag-0 { background:#fee2e2; color:#b91c1c; }
+  .tag-1 { background:#fef3c7; color:#b45309; }
+  td em { color:var(--orange); font-style:normal; font-size:11px; }
+  .empty { text-align:center; padding:36px; color:var(--green); font-weight:600; }
+  footer { margin-top:26px; color:var(--muted); font-size:12px; line-height:1.8; }
+  .note { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px;
+           padding:12px 16px; font-size:12.5px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">守</div>
+      <div>
+        <h1>初岚 CLAN · 价盘监控日报</h1>
+        <div class="sub">数据渠道：京东、抖音、拼多多、淘宝、闲鱼 · 生成时间 2026-12-18 16:13</div>
+      </div>
+    </div>
+    <div class="sub">扫描 34 条链接 · 命中 18 条异常</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="k">异常链接总数</div><div class="v">18</div></div>
+    <div class="card"><div class="k">高风险（优先处理）</div><div class="v red">16</div></div>
+    <div class="card"><div class="k">中风险</div><div class="v orange">2</div></div>
+    <div class="card"><div class="k">低于控价线</div><div class="v amber">18</div></div>
+    <div class="card"><div class="k">未授权店铺</div><div class="v orange">18</div></div>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>各渠道异常分布</h3>
+      <div class="bar-row"><span class="bar-label">闲鱼</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">6</span></div><div class="bar-row"><span class="bar-label">拼多多</span><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><span class="bar-num">4</span></div><div class="bar-row"><span class="bar-label">淘宝</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="bar-num">3</span></div><div class="bar-row"><span class="bar-label">抖音</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="bar-num">3</span></div><div class="bar-row"><span class="bar-label">京东</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div></div><span class="bar-num">2</span></div>
+    </div>
+    <div class="panel">
+      <h3>今天先做这三件事</h3>
+      <ol style="margin:0; padding-left:18px; font-size:13px; line-height:2; color:#334155;">
+        <li>打开 <b>高风险</b> 链接，核对低价与店铺授权情况；</li>
+        <li>对未授权 + 低价的链接，截图留证并走品牌方投诉/渠道沟通；</li>
+        <li>把本日报转发给经销商管理/电商负责人，要求 48 小时内整改。</li>
+      </ol>
+      <div class="note">本报告仅汇总公开商品页面信息，不含买家个人信息；处理方式请遵守平台规则与相关法律，通过正规知识产权投诉或商务渠道沟通。</div>
+    </div>
+  </div>
+
+  <h2>异常明细</h2>
+  <div class="filters">
+    <button class="active" data-f="all">全部 18</button>
+    <button data-f="高">高风险 16</button>
+    <button data-f="中">中风险 2</button>
+    <button data-f="低">低风险 0</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>等级</th><th>渠道</th><th>店铺</th><th>商品标题</th><th>SKU</th><th>售价</th>
+            <th>控价线</th><th>低于控价线</th><th>销量</th><th>风险标记</th></tr>
+      </thead>
+      <tbody id="tbody"><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>阿杰好物铺 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1002" target="_blank" rel="noopener">初岚同款洁面乳 氨基酸净澈洁面 洗面奶 100g</a></td><td>CL-001</td><td class="num">¥38.00</td><td class="num">¥79.00</td><td class="num gap">低 ¥41.00（51.9%）</td><td class="num">112</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>小鹿美妆代购 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1001" target="_blank" rel="noopener">初岚氨基酸洁面乳100g 全新未拆封 专柜代购</a></td><td>CL-001</td><td class="num">¥45.00</td><td class="num">¥79.00</td><td class="num gap">低 ¥34.00（43.0%）</td><td class="num">37</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>抖音</td><td>小琪护肤甄选 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/douyin/4004" target="_blank" rel="noopener">初岚氨基酸洁面乳100g 温和清洁</a></td><td>CL-001</td><td class="num">¥52.00</td><td class="num">¥79.00</td><td class="num gap">低 ¥27.00（34.2%）</td><td class="num">623</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>小鹿美妆代购 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1008" target="_blank" rel="noopener">初岚清透倍护防晒乳SPF50+ 50ml 全新</a></td><td>CL-004</td><td class="num">¥55.00</td><td class="num">¥99.00</td><td class="num gap">低 ¥44.00（44.4%）</td><td class="num">64</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>拼多多</td><td>悦颜美妆专营店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/pdd/2004" target="_blank" rel="noopener">初岚清透倍护防晒乳SPF50+ 学生党平价</a></td><td>CL-004</td><td class="num">¥59.00</td><td class="num">¥99.00</td><td class="num gap">低 ¥40.00（40.4%）</td><td class="num">1560</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>抖音</td><td>小琪护肤甄选 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/douyin/4002" target="_blank" rel="noopener">初岚神经酰胺舒缓面膜 5片装 敏感肌可用</a></td><td>CL-006</td><td class="num">¥65.00</td><td class="num">¥89.00</td><td class="num gap">低 ¥24.00（27.0%）</td><td class="num">489</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>淘宝</td><td>美肌小铺 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/taobao/3001" target="_blank" rel="noopener">初岚清透倍护防晒乳 SPF50+ 50ml 清爽不油腻</a></td><td>CL-004</td><td class="num">¥72.00</td><td class="num">¥99.00</td><td class="num gap">低 ¥27.00（27.3%）</td><td class="num">345</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>小鹿美妆代购 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1004" target="_blank" rel="noopener">初岚玻尿酸精华水120ml 补水保湿 全新</a></td><td>CL-002</td><td class="num">¥79.00</td><td class="num">¥129.00</td><td class="num gap">低 ¥50.00（38.8%）</td><td class="num">23</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>拼多多</td><td>悦颜美妆专营店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/pdd/2001" target="_blank" rel="noopener">初岚玻尿酸透润精华水120ml 补水保湿</a></td><td>CL-002</td><td class="num">¥89.00</td><td class="num">¥129.00</td><td class="num gap">低 ¥40.00（31.0%）</td><td class="num">2034</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>糖糖闲置 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1005" target="_blank" rel="noopener">初岚修护面霜50g 用了一次 便宜出</a></td><td>CL-003</td><td class="num">¥99.00</td><td class="num">¥159.00</td><td class="num gap">低 ¥60.00（37.7%）</td><td class="num">8</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>京东</td><td>美妆特卖仓 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/jd/5006" target="_blank" rel="noopener">初岚依克多因修护面霜50g 临期特价</a></td><td>CL-003</td><td class="num">¥108.00</td><td class="num">¥159.00</td><td class="num gap">低 ¥51.00（32.1%）</td><td class="num">156</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>拼多多</td><td>优品护肤优选 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/pdd/2002" target="_blank" rel="noopener">初岚修护面霜50g 依克多因舒缓泛红</a></td><td>CL-003</td><td class="num">¥118.00</td><td class="num">¥159.00</td><td class="num gap">低 ¥41.00（25.8%）</td><td class="num">876</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>果果好物 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/xianyu/1009" target="_blank" rel="noopener">初岚烟酰胺焕亮精华液30ml 全新带盒</a></td><td>CL-005</td><td class="num">¥119.00</td><td class="num">¥169.00</td><td class="num gap">低 ¥50.00（29.6%）</td><td class="num">19</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>淘宝</td><td>大牌美妆集合店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/taobao/3005" target="_blank" rel="noopener">初岚依克多因修护面霜 50g 专柜小样</a></td><td>CL-003</td><td class="num">¥125.00</td><td class="num">¥159.00</td><td class="num gap">低 ¥34.00（21.4%）</td><td class="num">78</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>拼多多</td><td>花颜护肤折扣店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/pdd/2006" target="_blank" rel="noopener">初岚烟酰胺焕亮精华液 30ml 美白淡斑</a></td><td>CL-005</td><td class="num">¥128.00</td><td class="num">¥169.00</td><td class="num gap">低 ¥41.00（24.3%）</td><td class="num">334</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>淘宝</td><td>欣欣美妆折扣店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/taobao/3003" target="_blank" rel="noopener">初岚烟酰胺焕亮精华液30ml 提亮肤色</a></td><td>CL-005</td><td class="num">¥139.00</td><td class="num">¥169.00</td><td class="num gap">低 ¥30.00（17.8%）</td><td class="num">67</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="中"><td><span class="lv lv-中">中</span></td><td>京东</td><td>美丽优选个护店 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/jd/5003" target="_blank" rel="noopener">初岚氨基酸洁面乳 100g 洗面奶</a></td><td>CL-001</td><td class="num">¥69.00</td><td class="num">¥79.00</td><td class="num gap">低 ¥10.00（12.7%）</td><td class="num">45</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="中"><td><span class="lv lv-中">中</span></td><td>抖音</td><td>好物严选铺 <em>未授权</em></td><td class="title-cell"><a href="https://example.com/douyin/4006" target="_blank" rel="noopener">初岚烟酰胺焕亮精华液30ml 限时特价</a></td><td>CL-005</td><td class="num">¥149.00</td><td class="num">¥169.00</td><td class="num gap">低 ¥20.00（11.8%）</td><td class="num">287</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">未授权店铺</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    守价雷达 · 让价盘每天自动说话 ｜ 数据仅用于品牌渠道价格管理，不构成法律意见。<br>
+    交付说明：本页面为 Demo 数据生成，接入真实采集后每日自动更新。
+  </footer>
+</div>
+<script>
+  const btns = document.querySelectorAll('.filters button');
+  const tbody = document.getElementById('tbody');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.f;
+    tbody.querySelectorAll('tr').forEach(tr => {
+      if (!tr.dataset.level) return;
+      const show = (f === 'all') || (tr.dataset.level === f);
+      tr.classList.toggle('show-low', show && tr.dataset.level === '低');
+      if (tr.dataset.level === '低') { tr.style.display = show ? 'table-row' : 'none'; }
+      else { tr.style.display = show ? 'table-row' : 'none'; }
+    });
+  }));
+</script>
+</body>
+</html>

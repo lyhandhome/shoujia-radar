@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>守价雷达 · 戴可思 DEXTER 价盘监控日报</title>
+<style>
+  :root { --bg:#0f172a; --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+          --red:#dc2626; --orange:#ea580c; --amber:#d97706; --green:#059669; --brand:#4f46e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+         background:#f1f5f9; color:var(--ink); }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; justify-content:space-between; margin-bottom:22px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,#4f46e5,#7c3aed);
+           color:#fff; display:grid; place-items:center; font-weight:700; font-size:20px; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; margin-top:3px; }
+  h2 { font-size:16px; margin:26px 0 12px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card .k { font-size:12px; color:var(--muted); }
+  .card .v { font-size:28px; font-weight:700; margin-top:6px; }
+  .card .v.red { color:var(--red); } .card .v.orange { color:var(--orange); }
+  .card .v.amber { color:var(--amber); } .card .v.green { color:var(--green); }
+  .panels { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+  @media (max-width:760px) { .panels { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .panel h3 { font-size:14px; margin:0 0 12px; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:8px 0; font-size:13px; }
+  .bar-label { width:64px; color:#334155; }
+  .bar-track { flex:1; height:10px; background:#eef2ff; border-radius:99px; overflow:hidden; }
+  .bar-fill { height:100%; background:linear-gradient(90deg,#6366f1,#8b5cf6); border-radius:99px; }
+  .bar-num { width:26px; text-align:right; font-weight:600; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 10px; }
+  .filters button { border:1px solid var(--line); background:#fff; color:#334155; padding:7px 14px;
+                     border-radius:999px; cursor:pointer; font-size:13px; }
+  .filters button.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .table-wrap { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; min-width:980px; }
+  th { text-align:left; padding:11px 12px; background:#f8fafc; color:#475569; font-weight:600;
+        border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:11px 12px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr[data-level="低"] { display:none; }
+  tr.show-low[data-level="低"] { display:table-row; }
+  .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .gap { color:var(--red); font-weight:600; }
+  .title-cell { max-width:280px; }
+  .title-cell a { color:#1e293b; text-decoration:none; }
+  .title-cell a:hover { color:var(--brand); text-decoration:underline; }
+  .lv { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; }
+  .lv-高 { background:#fee2e2; color:#b91c1c; }
+  .lv-中 { background:#ffedd5; color:#c2410c; }
+  .lv-低 { background:#fef3c7; color:#b45309; }
+  .tag { display:inline-block; padding:2px 7px; margin:1px 2px 1px 0; border-radius:6px; font-size:11px;
+          background:#f1f5f9; color:#475569; white-space:nowrap; }
+  .tag-0 { background:#fee2e2; color:#b91c1c; }
+  .tag-1 { background:#fef3c7; color:#b45309; }
+  td em { color:var(--orange); font-style:normal; font-size:11px; }
+  .empty { text-align:center; padding:36px; color:var(--green); font-weight:600; }
+  footer { margin-top:26px; color:var(--muted); font-size:12px; line-height:1.8; }
+  .note { background:#fffbeb; border:1px solid #fde68a; color:#92400e; border-radius:12px;
+           padding:12px 16px; font-size:12.5px; margin-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">守</div>
+      <div>
+        <h1>戴可思 DEXTER · 价盘监控日报</h1>
+        <div class="sub">数据渠道：闲鱼 · 生成时间 2026-12-18 16:13</div>
+      </div>
+    </div>
+    <div class="sub">扫描 180 条链接 · 命中 17 条异常</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="k">异常链接总数</div><div class="v">17</div></div>
+    <div class="card"><div class="k">高风险（优先处理）</div><div class="v red">17</div></div>
+    <div class="card"><div class="k">中风险</div><div class="v orange">0</div></div>
+    <div class="card"><div class="k">低于控价线</div><div class="v amber">17</div></div>
+    <div class="card"><div class="k">未授权店铺</div><div class="v orange">17</div></div>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>各渠道异常分布</h3>
+      <div class="bar-row"><span class="bar-label">闲鱼</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-num">17</span></div>
+    </div>
+    <div class="panel">
+      <h3>今天先做这三件事</h3>
+      <ol style="margin:0; padding-left:18px; font-size:13px; line-height:2; color:#334155;">
+        <li>打开 <b>高风险</b> 链接，核对低价与店铺授权情况；</li>
+        <li>对未授权 + 低价的链接，截图留证并走品牌方投诉/渠道沟通；</li>
+        <li>把本日报转发给经销商管理/电商负责人，要求 48 小时内整改。</li>
+      </ol>
+      <div class="note">本报告仅汇总公开商品页面信息，不含买家个人信息；处理方式请遵守平台规则与相关法律，通过正规知识产权投诉或商务渠道沟通。</div>
+    </div>
+  </div>
+
+  <h2>异常明细</h2>
+  <div class="filters">
+    <button class="active" data-f="all">全部 17</button>
+    <button data-f="高">高风险 17</button>
+    <button data-f="中">中风险 0</button>
+    <button data-f="低">低风险 0</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>等级</th><th>渠道</th><th>店铺</th><th>商品标题</th><th>SKU</th><th>售价</th>
+            <th>控价线</th><th>低于控价线</th><th>销量</th><th>风险标记</th></tr>
+      </thead>
+      <tbody id="tbody"><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>屋顶的猫 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1109223564747" target="_blank" rel="noopener">戴可思全新护臀膏45g一支 非偏远包邮 售出不退不换</a></td><td>DKS-003</td><td class="num">¥18.00</td><td class="num">¥44.00</td><td class="num gap">低 ¥26.00（59.1%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>郑好看- <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1099020885530" target="_blank" rel="noopener">戴可思婴儿金盏花护臀膏 45g 无香型 全新未拆封 带原包装盒 正品扫码可查 添加13%氧化锌 温和不刺激 适合宝宝日常护理 预防红屁屁 保质期到2027年四月</a></td><td>DKS-003</td><td class="num">¥19.00</td><td class="num">¥44.00</td><td class="num gap">低 ¥25.00（56.8%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>正品不信勿扰 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1039444817825" target="_blank" rel="noopener">戴可思婴儿金盏花特润霜 50g 全新未拆封，带原包装盒 温和补水，适合敏感肌宝宝 保质期还有1年以上</a></td><td>DKS-001</td><td class="num">¥21.80</td><td class="num">¥88.00</td><td class="num gap">低 ¥66.20（75.2%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>badtooth！！！ <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1093547781108" target="_blank" rel="noopener">戴可思婴儿金盏花特润霜50g 有效期至28年后 非偏远地区包邮 售出不退换</a></td><td>DKS-001</td><td class="num">¥25.90</td><td class="num">¥88.00</td><td class="num gap">低 ¥62.10（70.6%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>蔚蓝的三七景天 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1090939415691" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜50g 全新未拆封 带原包装盒 保质期到2029年4月 日期新鲜 冰沙质地 清凉舒爽 沁润保湿 温和不刺激 适合0岁以上宝宝和敏感肌</a></td><td>DKS-002</td><td class="num">¥27.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥71.00（72.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>tbNick_yvri9 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1107549953114" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜50g 全新未拆封 带原包装盒 保质期到2028年4月 日期新鲜 冰沙质地 清凉舒爽 沁润保湿 温和不刺激 适合0岁以上宝宝和敏感肌</a></td><td>DKS-002</td><td class="num">¥27.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥71.00（72.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>初彩臻品 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1080301848481" target="_blank" rel="noopener">全新未拆封 戴可思婴儿护臀膏45g ♥婴儿金盏花护臀膏：45g，13%氧化锌，无香型 日常换尿布防护，预防红屁屁，日常护理使用   ♥婴儿护臀隔离霜：45g，25%氧化锌，无香型 红屁屁明显时厚涂，隔离尿液粪便刺激，修护舒缓  标价为一支价格，...</a></td><td>DKS-003</td><td class="num">¥27.90</td><td class="num">¥44.00</td><td class="num gap">低 ¥16.10（36.6%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>小恐龙多多 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=911369461942" target="_blank" rel="noopener">戴可思冰沙霜婴儿金盏花沁润保湿霜 冰沙质地 温润保湿 0岁+ 全年适用 规格：50g/一个 保证正品 日期新鲜 29.9/一个包邮  偏远地区除外 59/两个包邮 偏远地区除外</a></td><td>DKS-002</td><td class="num">¥29.90</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.10（69.5%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>乌鱼至极 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=957140994510" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜 全新未拆封 50g装 冰沙质地 保质期到2027年3月</a></td><td>DKS-002</td><td class="num">¥30.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.00（69.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>爱吃甜食的唐老鸭 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1026961588006" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜50g 全新未拆封 冰沙质地 清爽补水 正品 保质期到2028年 包邮</a></td><td>DKS-002</td><td class="num">¥30.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.00（69.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>驼色的乔木 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1074995847739" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜 50g 冰沙质地 0岁+ 全新未拆封 带包装盒 正品 喜欢私聊</a></td><td>DKS-002</td><td class="num">¥30.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.00（69.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>嘎巴菜多放麻酱 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1036625095785" target="_blank" rel="noopener">全新未拆封，戴可思婴儿金盏花沁润保湿霜50g，二代冰沙质地， 补水保湿，0岁+宝宝可用，保证正品，带防伪码，保质期到2028年8月，包邮</a></td><td>DKS-002</td><td class="num">¥30.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.00（69.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>崔荣宰3 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1086323530035" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜 50g，全新未拆封，带盒，日期到 27年4月，冰沙质地</a></td><td>DKS-002</td><td class="num">¥30.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥68.00（69.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>人间小可爱 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1065214687396" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜50g 全新未拆封正品带盒 冰沙质地 温和补水 适合0岁以上宝宝 保质期到2029年3月 包邮</a></td><td>DKS-002</td><td class="num">¥30.90</td><td class="num">¥98.00</td><td class="num gap">低 ¥67.10（68.5%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>香香公主 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1028137386207" target="_blank" rel="noopener">戴可思婴儿金盏花沁润保湿霜50克 戴可思冰沙霜 全新未拆封 特价33一瓶</a></td><td>DKS-002</td><td class="num">¥33.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥65.00（66.3%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>茗念宝妈好物馆 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1068124915106" target="_blank" rel="noopener">戴可思沁润保湿冰沙面霜50g 婴儿沙冰金盏花面霜，保湿补水滋润无激素一抹化水降温3-5°C 凉感降温·晒后急救·舒缓敏感 更适合夏天质地轻薄 肤感清爽绵软冰沙质地好吸收不闷不粘腻 「金盏花✖马齿苋」舒缓CP五大“0&amp;r...</a></td><td>DKS-002</td><td class="num">¥35.00</td><td class="num">¥98.00</td><td class="num gap">低 ¥63.00（64.3%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr><tr data-level="高"><td><span class="lv lv-高">高</span></td><td>闲鱼</td><td>布丁阿茶 <em>未授权</em></td><td class="title-cell"><a href="https://www.goofish.com/item?id=1086043653234" target="_blank" rel="noopener">【戴可思冰沙面霜2.0】沁润保湿霜2代新配方，50g 效期至27年12月  【售后标准】 1.产品一旦发出后拒绝任何形式拒签,收到产品后当场验货,如有质量问题24小时之内带面单+产品照片联系客服。 2.不以个人喜好为由进行售后，非质量问题不退不换 3.新疆、西藏、内蒙、青海、甘肃、宁夏不发 ...</a></td><td>DKS-002</td><td class="num">¥38.80</td><td class="num">¥98.00</td><td class="num gap">低 ¥59.20（60.4%）</td><td class="num">0</td><td><span class="tag tag-0">低于控价线</span><span class="tag tag-0">严重低价</span><span class="tag tag-0">未授权店铺</span></td></tr></tbody>
+    </table>
+  </div>
+
+  <footer>
+    守价雷达 · 让价盘每天自动说话 ｜ 数据仅用于品牌渠道价格管理，不构成法律意见。<br>
+    交付说明：本页面为 Demo 数据生成，接入真实采集后每日自动更新。
+  </footer>
+</div>
+<script>
+  const btns = document.querySelectorAll('.filters button');
+  const tbody = document.getElementById('tbody');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.f;
+    tbody.querySelectorAll('tr').forEach(tr => {
+      if (!tr.dataset.level) return;
+      const show = (f === 'all') || (tr.dataset.level === f);
+      tr.classList.toggle('show-low', show && tr.dataset.level === '低');
+      if (tr.dataset.level === '低') { tr.style.display = show ? 'table-row' : 'none'; }
+      else { tr.style.display = show ? 'table-row' : 'none'; }
+    });
+  }));
+</script>
+</body>
+</html>
